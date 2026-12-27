@@ -41,7 +41,6 @@ export const GraphExplorer: React.FC<GraphExplorerProps> = ({
   const [rationale, setRationale] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
 
-  // Keep selected edge synced when graph data refreshes after a review
   useEffect(() => {
     if (!selectedEdge) {
       setSelectedEdge(graph.edges[0]?.data ?? null);
@@ -51,7 +50,7 @@ export const GraphExplorer: React.FC<GraphExplorerProps> = ({
     if (updated) {
       setSelectedEdge(updated);
     }
-  }, [graph]);
+  }, [graph, selectedEdge]);
 
   useEffect(() => {
     if (!containerRef.current) return;

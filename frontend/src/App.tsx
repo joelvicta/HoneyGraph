@@ -108,7 +108,7 @@ export default function App() {
       setEvents(eventsData);
       setReport(reportData);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load HoneyGraph API data.");
+      setError(err instanceof Error ? err.message : "Failed to load HoneyGraph demo data.");
     } finally {
       setLoading(false);
     }
@@ -118,7 +118,6 @@ export default function App() {
     loadAllCoreData();
   }, [loadAllCoreData]);
 
-  // Reload events when event filters change
   const refreshFilteredEvents = useCallback(async () => {
     setEventsLoading(true);
     try {
@@ -141,7 +140,6 @@ export default function App() {
     refreshFilteredEvents();
   }, [eventQuery, eventSeverity, eventType, eventEnvId, dashboard, refreshFilteredEvents]);
 
-  // Reload evidence when search changes
   useEffect(() => {
     if (!dashboard) return;
     fetchEvidence({ q: evidenceQuery })
@@ -166,7 +164,6 @@ export default function App() {
       });
       setActionBanner(res.message);
 
-      // Refresh dashboard metrics, graph, leads, and report immediately
       const [dashData, graphData, leadsData] = await Promise.all([
         fetchDashboard(),
         fetchGraph(),
@@ -223,6 +220,7 @@ export default function App() {
     setActionBanner(null);
     try {
       const res = await resetDemo();
+      setLeadStatusFilter("all");
       await loadAllCoreData();
       setActionBanner(res.message);
     } catch (err) {
@@ -376,7 +374,7 @@ export default function App() {
 
           {error && (
             <div className="state-box state-error">
-              <strong>API Error:</strong> {error}{" "}
+              <strong>Demo Error:</strong> {error}{" "}
               <button
                 type="button"
                 className="btn"
@@ -389,7 +387,7 @@ export default function App() {
           )}
 
           {loading ? (
-            <div className="state-box">Loading HoneyGraph fictional case workspace from API...</div>
+            <div className="state-box">Loading HoneyGraph fictional case workspace...</div>
           ) : !dashboard ? (
             <div className="state-box">No case data available.</div>
           ) : (

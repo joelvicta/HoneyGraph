@@ -28,3 +28,5 @@ build/
 # Windows
 Thumbs.db
 *.tsbuildinfo
+# Old frontend backup
+frontend_backup/
