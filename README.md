@@ -1,7 +1,5 @@
 # HoneyGraph — TN Police Hackathon 2026 Prototype
 
-# HoneyGraph
-
 **Simulated Intelligence & Graph-Based Case Review Platform**
 
 Built for the **TN Police Hackathon 2026**
